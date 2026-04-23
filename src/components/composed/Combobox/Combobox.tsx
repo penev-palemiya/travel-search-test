@@ -15,7 +15,6 @@ export function Combobox<TOption extends ComboboxOption>({
   selectedOption,
   placeholder,
   emptyText = 'No options found.',
-  loadingText = 'Loading...',
   disabled,
   invalid,
   isLoading,

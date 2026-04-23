@@ -64,13 +64,10 @@ export function SearchResultState({
       <div className={styles.resultList}>
         {prices.map((price) => (
           <Card className={styles.priceRow} key={price.id}>
-            <strong>Price ID: {price.id}</strong>
-            <span>Hotel ID: {price.hotelID}</span>
-            <span>
-              Amount: {price.amount} {price.currency}
-            </span>
-            <span>Start date: {price.startDate}</span>
-            <span>End date: {price.endDate}</span>
+            <strong>{price.hotel?.name ?? `Hotel #${price.hotel?.id ?? '—'}`}</strong>
+            <span>{price.hotel?.city}{price.hotel?.country ? `, ${price.hotel.country}` : ''}</span>
+            <span>{price.formattedPrice}</span>
+            <span>{price.periodLabel}</span>
           </Card>
         ))}
       </div>

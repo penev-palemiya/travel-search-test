@@ -3,7 +3,8 @@
 import { useMutation } from '@tanstack/react-query';
 import { useEffect, useMemo } from 'react';
 
-import type { SearchPrice, SearchStatus } from '@/models/search';
+import type { TourPrice } from '@/models/tour';
+import type { SearchStatus } from '@/models/search';
 import {
   createSearchService,
   StaleSearchError,
@@ -12,7 +13,7 @@ import {
 type UseSearchResult = {
   runSearch: (countryId: string) => Promise<void>;
   status: SearchStatus;
-  prices: SearchPrice[];
+  prices: TourPrice[];
   error: string | null;
 };
 
@@ -25,7 +26,7 @@ export function useSearch(): UseSearchResult {
     };
   }, [searchService]);
 
-  const mutation = useMutation<SearchPrice[], Error, string>({
+  const mutation = useMutation<TourPrice[], Error, string>({
     mutationFn: (countryId) => searchService.runSearch(countryId),
   });
 

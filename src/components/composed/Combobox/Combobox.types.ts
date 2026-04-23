@@ -11,7 +11,6 @@ export type ComboboxProps<TOption extends ComboboxOption> = {
   selectedOption: TOption | null;
   placeholder?: string;
   emptyText?: string;
-  loadingText?: string;
   disabled?: boolean;
   invalid?: boolean;
   isLoading?: boolean;

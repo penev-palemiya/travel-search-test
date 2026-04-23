@@ -1,3 +1,4 @@
+import { TourPrice } from '@/models/tour';
 import type { SearchPrice } from '@/models/search';
 import {
   getPriceSearchResults,
@@ -6,6 +7,7 @@ import {
   startPriceSearch,
   stopPriceSearch,
 } from '@/services/api/searchApi';
+import { buildHotelsMap, getHotelsByCountry } from '@/services/hotelsService';
 
 const MAX_RETRY_ATTEMPTS = 3;
 const FALLBACK_POLL_DELAY_MS = 1000;
@@ -25,10 +27,6 @@ function getDelayUntil(waitUntil?: string): number {
   const delayMs = targetTimestamp - Date.now();
 
   return delayMs > 0 ? delayMs : 0;
-}
-
-function normalizePrices(prices: Record<string, SearchPrice>): SearchPrice[] {
-  return Object.values(prices);
 }
 
 export class StaleSearchError extends Error {
@@ -75,7 +73,7 @@ class SearchService {
     await this.stopTokenSafely(token);
   }
 
-  async runSearch(countryId: string): Promise<SearchPrice[]> {
+  async runSearch(countryId: string): Promise<TourPrice[]> {
     const runId = ++this.activeRunId;
     await this.cancelActiveSearch();
 
@@ -91,12 +89,19 @@ class SearchService {
     try {
       this.assertCurrent(runId);
 
-      return await this.pollPrices({
+      const rawPrices = await this.pollPrices({
         retryCount: 0,
         runId,
         token,
         waitUntil,
       });
+
+      this.assertCurrent(runId);
+
+      const hotels = await getHotelsByCountry(countryId);
+      const hotelsMap = buildHotelsMap(hotels);
+
+      return rawPrices.map((price) => TourPrice.create(price, hotelsMap));
     } finally {
       await this.stopTokenSafely(token);
     }
@@ -125,7 +130,7 @@ class SearchService {
 
       this.assertCurrent(runId);
 
-      return normalizePrices(prices);
+      return Object.values(prices);
     } catch (error) {
       this.assertCurrent(runId);
 

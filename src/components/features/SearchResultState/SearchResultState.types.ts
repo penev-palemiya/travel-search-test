@@ -1,9 +1,10 @@
 import type { DestinationOption } from '@/models/geo';
-import type { SearchPrice, SearchStatus } from '@/models/search';
+import type { TourPrice } from '@/models/tour';
+import type { SearchStatus } from '@/models/search';
 
 export type SearchResultStateProps = {
   destination: DestinationOption | null;
   status: SearchStatus;
-  prices: SearchPrice[];
+  prices: TourPrice[];
   error: string | null;
 };

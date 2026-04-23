@@ -95,9 +95,6 @@ export function SearchForm({ onSubmit }: SearchFormProps) {
       >
         <Combobox
           isLoading={isLoading}
-          loadingText={
-            useGeoResults ? 'Searching destinations...' : 'Loading countries...'
-          }
           options={options}
           placeholder="Select destination"
           selectedOption={selectedDestination}
