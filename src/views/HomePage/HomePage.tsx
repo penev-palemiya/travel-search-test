@@ -1,23 +1,34 @@
 'use client';
 
-import { SearchForm } from '@/components/features';
-import { useCountryOptions } from '@/hooks/useCountryOptions';
+import { SearchForm, SearchResultState } from '@/components/features';
+import { useSearch } from '@/hooks/useSearch';
 import type { CountryOption } from '@/models/geo';
+import { useState } from 'react';
 
 export function HomePage() {
-  const { data, isLoading, error } = useCountryOptions();
+  const { error: searchError, prices, runSearch, status } = useSearch();
+  const [selectedDestination, setSelectedDestination] =
+    useState<CountryOption | null>(null);
 
-  function handleSearchSubmit(_selectedDestination: CountryOption | null) {}
+  function handleSearchSubmit(selectedDestination: CountryOption | null) {
+    if (!selectedDestination) {
+      return;
+    }
+
+    setSelectedDestination(selectedDestination);
+    void runSearch(selectedDestination.value);
+  }
 
   return (
     <>
       <h1>Search page placeholder</h1>
       <p>Home page placeholder.</p>
-      <SearchForm
-        error={error?.message ?? null}
-        isLoading={isLoading}
-        options={data}
-        onSubmit={handleSearchSubmit}
+      <SearchForm onSubmit={handleSearchSubmit} />
+      <SearchResultState
+        destination={selectedDestination}
+        error={searchError}
+        prices={prices}
+        status={status}
       />
     </>
   );

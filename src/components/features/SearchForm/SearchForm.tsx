@@ -1,30 +1,29 @@
 'use client';
 
+import Image from 'next/image';
 import type { FormEvent } from 'react';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
 import { Combobox } from '@/components/composed';
 import { Button, Field } from '@/components/primitives';
+import { useCountryOptions } from '@/hooks/useCountryOptions';
 import type { CountryOption } from '@/models/geo';
-import { filterCountryOptions } from '@/services/geoService';
 
 import styles from './SearchForm.module.scss';
 import type { SearchFormProps } from './SearchForm.types';
 
 export function SearchForm({
-  options,
-  isLoading = false,
-  error = null,
   onSubmit,
 }: SearchFormProps) {
   const [query, setQuery] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<CountryOption | null>(
     null,
   );
-  const filteredOptions = useMemo(
-    () => filterCountryOptions(options, query),
-    [options, query],
-  );
+  const {
+    data: options,
+    isLoading,
+    error,
+  } = useCountryOptions(query);
 
   function handleSelect(option: CountryOption) {
     setSelectedCountry(option);
@@ -46,7 +45,7 @@ export function SearchForm({
         <Combobox
           isLoading={isLoading}
           loadingText="Loading countries..."
-          options={filteredOptions}
+          options={options}
           placeholder="Select country"
           selectedOption={selectedCountry}
           value={query}
@@ -57,12 +56,13 @@ export function SearchForm({
           onSelect={handleSelect}
           renderOption={(option) => (
             <span className={styles.countryOption}>
-              <img
+              <Image
                 alt=""
                 className={styles.flag}
                 height="16"
                 src={option.flag}
                 width="24"
+                unoptimized
               />
               <span>{option.label}</span>
             </span>

@@ -216,7 +216,7 @@ const db = new DB();
 export const getCountries = () => {
   const countries = db.getCountries();
 
-  const response = new Response(JSON.stringify(countries), {
+  const response = new globalThis.Response(JSON.stringify(countries), {
     status: 200,
     headers: {
       "Content-Type": "application/json",
@@ -275,7 +275,7 @@ export const searchGeo = (string) => {
     }
   }
 
-  const response = new Response(JSON.stringify(geo), {
+  const response = new globalThis.Response(JSON.stringify(geo), {
     status: 200,
     headers: {
       "Content-Type": "application/json",
@@ -292,7 +292,7 @@ export const startSearchPrices = (countryID) => {
       error: true,
       message: "Country id is required param.",
     };
-    const response = new Response(JSON.stringify(error), {
+    const response = new globalThis.Response(JSON.stringify(error), {
       status: 400,
       headers: {
         "Content-Type": "application/json",
@@ -311,7 +311,7 @@ export const startSearchPrices = (countryID) => {
     token,
     waitUntil: new Date(search.readyTimestamp).toISOString(),
   };
-  const response = new Response(JSON.stringify(body), {
+  const response = new globalThis.Response(JSON.stringify(body), {
     status: 200,
     headers: {
       "Content-Type": "application/json",
@@ -330,7 +330,7 @@ export const getSearchPrices = (token) => {
       error: true,
       message: "Search with this token was not found.",
     };
-    const response = new Response(JSON.stringify(error), {
+    const response = new globalThis.Response(JSON.stringify(error), {
       status: 404,
       headers: {
         "Content-Type": "application/json",
@@ -347,7 +347,7 @@ export const getSearchPrices = (token) => {
       message: "Search results are not ready yet. Please try again later.",
       waitUntil: new Date(search.readyTimestamp).toISOString(),
     };
-    const response = new Response(JSON.stringify(error), {
+    const response = new globalThis.Response(JSON.stringify(error), {
       status: 425,
       headers: {
         "Content-Type": "application/json",
@@ -358,7 +358,7 @@ export const getSearchPrices = (token) => {
   }
 
   const prices = search.getMockPrices(db);
-  const response = new Response(JSON.stringify({ prices }), {
+  const response = new globalThis.Response(JSON.stringify({ prices }), {
     status: 200,
     headers: {
       "Content-Type": "application/json",
@@ -375,7 +375,7 @@ export const stopSearchPrices = (token) => {
       error: true,
       message: "Search with this token was not found.",
     };
-    const response = new Response(JSON.stringify(error), {
+    const response = new globalThis.Response(JSON.stringify(error), {
       status: 404,
       headers: {
         "Content-Type": "application/json",
@@ -390,7 +390,7 @@ export const stopSearchPrices = (token) => {
   const body = {
     message: "Search has been cancelled successfully.",
   };
-  const response = new Response(JSON.stringify(body), {
+  const response = new globalThis.Response(JSON.stringify(body), {
     status: 200,
     headers: {
       "Content-Type": "application/json",
@@ -403,7 +403,7 @@ export const stopSearchPrices = (token) => {
 export const getHotels = (countryID) => {
   const hotels = db.getHotelsByCountryID(countryID);
 
-  const response = new Response(JSON.stringify(hotels), {
+  const response = new globalThis.Response(JSON.stringify(hotels), {
     status: 200,
     headers: {
       "Content-Type": "application/json",
@@ -422,14 +422,14 @@ export const getHotel = (hotelId) => {
       error: true,
       message: "Hotel with this ID was not found.",
     };
-    const resp = new Response(JSON.stringify(error), {
+    const resp = new globalThis.Response(JSON.stringify(error), {
       status: 404,
       headers: { "Content-Type": "application/json" },
     });
     return Promise.reject(resp);
   }
 
-  const response = new Response(JSON.stringify(hotel), {
+  const response = new globalThis.Response(JSON.stringify(hotel), {
     status: 200,
     headers: {
       "Content-Type": "application/json",
@@ -446,7 +446,7 @@ export const getPrice = (priceId) => {
       error: true,
       message: "Offer with this ID was not found.",
     };
-    const response = new Response(JSON.stringify(error), {
+    const response = new globalThis.Response(JSON.stringify(error), {
       status: 404,
       headers: {
         "Content-Type": "application/json",
@@ -457,7 +457,7 @@ export const getPrice = (priceId) => {
   }
 
   const price = Object.assign(Price.generate(), { id: priceId });
-  const response = new Response(JSON.stringify(price), {
+  const response = new globalThis.Response(JSON.stringify(price), {
     status: 200,
     headers: {
       "Content-Type": "application/json",

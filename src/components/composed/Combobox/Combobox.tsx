@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 
 import { Icon, Input, Popover } from '@/components/primitives';
 import { classNames } from '@/components/primitives/classNames';
@@ -54,34 +54,6 @@ export function Combobox<TOption extends ComboboxOption>({
     },
     isOpen,
   );
-
-  useEffect(() => {
-    if (!isOpen) {
-      setActiveIndex(-1);
-      return;
-    }
-
-    if (!options.length) {
-      setActiveIndex(-1);
-      return;
-    }
-
-    setActiveIndex((currentIndex) => {
-      if (currentIndex >= 0 && currentIndex < options.length) {
-        return currentIndex;
-      }
-
-      if (!selectedOption) {
-        return 0;
-      }
-
-      const selectedIndex = options.findIndex(
-        (option) => option.value === selectedOption.value,
-      );
-
-      return selectedIndex >= 0 ? selectedIndex : 0;
-    });
-  }, [isOpen, options, selectedOption]);
 
   function handleSelect(option: TOption) {
     onSelect(option);
