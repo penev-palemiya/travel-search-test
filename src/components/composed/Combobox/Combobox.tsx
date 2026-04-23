@@ -14,7 +14,7 @@ export function Combobox<TOption extends ComboboxOption>({
   value,
   selectedOption,
   placeholder,
-  emptyText = 'No options found.',
+  emptyText = 'Нічого не знайдено.',
   disabled,
   invalid,
   isLoading,
@@ -153,7 +153,7 @@ export function Combobox<TOption extends ComboboxOption>({
 
       {value && !disabled ? (
         <button
-          aria-label="Clear input"
+          aria-label="Очистити"
           className={styles.clear}
           type="button"
           onMouseDown={(event) => {

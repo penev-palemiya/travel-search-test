@@ -1,0 +1,87 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.imageWrapper {
+  position: relative;
+  height: 0;
+  padding-bottom: 50%;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.imagePlaceholder {
+  height: 0;
+  padding-bottom: 50%;
+  background: var(--color-surface-muted);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  flex: 1;
+}
+
+.hotelName {
+  font-size: var(--h6);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.location {
+  font-size: var(--m);
+  color: var(--color-text-muted);
+}
+
+.details {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.detailRow {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--m);
+}
+
+.detailLabel {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.detailValue {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.price {
+  font-size: var(--h6);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.link {
+  display: inline-block;
+  font-size: var(--m);
+  color: var(--color-primary);
+  text-decoration: none;
+  margin-top: auto;
+}
+
+.link:hover {
+  text-decoration: underline;
+  color: var(--color-primary-hover);
+}

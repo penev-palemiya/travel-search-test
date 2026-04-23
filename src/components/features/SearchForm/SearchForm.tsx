@@ -19,15 +19,15 @@ const OPTION_TYPE_META: Record<
 > = {
   country: {
     icon: 'country',
-    label: 'Country',
+    label: 'Країна',
   },
   city: {
     icon: 'city',
-    label: 'City',
+    label: 'Місто',
   },
   hotel: {
     icon: 'hotel',
-    label: 'Hotel',
+    label: 'Готель',
   },
 };
 
@@ -90,13 +90,13 @@ export function SearchForm({ onSubmit }: SearchFormProps) {
     <form className={styles.form} onSubmit={handleSubmit}>
       <Field
         error={error ?? undefined}
-        hint="Choose a destination country."
-        label="Destination"
+        hint="Оберіть країну або напрямок."
+        label="Напрямок"
       >
         <Combobox
           isLoading={isLoading}
           options={options}
-          placeholder="Select destination"
+          placeholder="Введіть напрямок"
           selectedOption={selectedDestination}
           value={query}
           getOptionKey={(option) => `${option.type}:${option.value}`}
@@ -110,7 +110,7 @@ export function SearchForm({ onSubmit }: SearchFormProps) {
       </Field>
 
       <div className={styles.actions}>
-        <Button type="submit">Search</Button>
+        <Button type="submit">Знайти</Button>
       </div>
     </form>
   );

@@ -35,4 +35,5 @@ export type DestinationOption = {
   label: string;
   type: DestinationType;
   flag?: string;
+  countryId: string;
 };

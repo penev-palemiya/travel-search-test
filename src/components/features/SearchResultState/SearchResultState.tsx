@@ -1,4 +1,5 @@
 import { Card, Spinner } from '@/components/primitives';
+import { TourCard } from '@/components/features/TourCard';
 
 import styles from './SearchResultState.module.scss';
 import type { SearchResultStateProps } from './SearchResultState.types';
@@ -15,15 +16,15 @@ export function SearchResultState({
 
   if (status === 'loading') {
     return (
-      <div className={styles.root}>
+      <div className={styles.container}>
         <Card className={styles.statusCard}>
           <div className={styles.statusRow}>
-            <Spinner label="Searching prices" />
-            <strong>Searching prices...</strong>
+            <Spinner label="Пошук цін" />
+            <strong>Шукаємо ціни...</strong>
           </div>
-          {destination ? <p>Destination: {destination.label}</p> : null}
+          {destination ? <p>Напрямок: {destination.label}</p> : null}
           <p className={styles.meta}>
-            Waiting and polling until search results are available.
+            Очікуємо результати пошуку.
           </p>
         </Card>
       </div>
@@ -32,10 +33,10 @@ export function SearchResultState({
 
   if (status === 'error') {
     return (
-      <div className={styles.root}>
+      <div className={styles.container}>
         <Card className={styles.statusCard}>
-          <h2>Search error</h2>
-          <p>{error ?? 'Unable to complete search.'}</p>
+          <h2>Помилка пошуку</h2>
+          <p>{error ?? 'Не вдалося виконати пошук.'}</p>
         </Card>
       </div>
     );
@@ -43,32 +44,21 @@ export function SearchResultState({
 
   if (status === 'empty') {
     return (
-      <div className={styles.root}>
+      <div className={styles.container}>
         <Card className={styles.statusCard}>
-          <h2>No results</h2>
-          {destination ? <p>Destination: {destination.label}</p> : null}
-          <p>No prices were returned for this search.</p>
+          <h2>Нічого не знайдено</h2>
+          {destination ? <p>Напрямок: {destination.label}</p> : null}
+          <p>За вашим запитом турів не знайдено.</p>
         </Card>
       </div>
     );
   }
 
   return (
-    <div className={styles.root}>
-      <Card className={styles.statusCard}>
-        <h2>Search results</h2>
-        {destination ? <p>Destination: {destination.label}</p> : null}
-        <p className={styles.meta}>Found {prices.length} raw price results.</p>
-      </Card>
-
-      <div className={styles.resultList}>
+    <div className={styles.container}>
+      <div className={styles.grid}>
         {prices.map((price) => (
-          <Card className={styles.priceRow} key={price.id}>
-            <strong>{price.hotel?.name ?? `Hotel #${price.hotel?.id ?? '—'}`}</strong>
-            <span>{price.hotel?.city}{price.hotel?.country ? `, ${price.hotel.country}` : ''}</span>
-            <span>{price.formattedPrice}</span>
-            <span>{price.periodLabel}</span>
-          </Card>
+          <TourCard key={price.id} tour={price} />
         ))}
       </div>
     </div>

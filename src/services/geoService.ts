@@ -9,6 +9,7 @@ export function normalizeCountryOptions(
     label: country.name,
     type: 'country',
     flag: country.flag,
+    countryId: country.id,
   }));
 }
 
@@ -20,6 +21,7 @@ export function normalizeGeoSearchOptions(
     label: entity.name,
     type: entity.type,
     flag: entity.type === 'country' ? entity.flag : undefined,
+    countryId: entity.type === 'country' ? entity.id : entity.countryId,
   }));
 }
 

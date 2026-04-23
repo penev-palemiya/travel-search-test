@@ -16,19 +16,18 @@ export type RawHotelLike = {
   countryName: string;
 };
 
+const priceFormatter = new Intl.NumberFormat('uk-UA', {
+  maximumFractionDigits: 0,
+});
+
+const dateFormatter = new Intl.DateTimeFormat('uk-UA');
+
 function formatPrice(amount: number, currency: string): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: currency.toUpperCase(),
-    maximumFractionDigits: 0,
-  }).format(amount);
+  return `${priceFormatter.format(amount)} ${currency.toUpperCase()}`;
 }
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-  }).format(date);
+  return dateFormatter.format(date);
 }
 
 export class TourPrice {
@@ -39,6 +38,7 @@ export class TourPrice {
   readonly formattedPrice: string;
   readonly startDate: Date;
   readonly endDate: Date;
+  readonly formattedStartDate: string;
   readonly nights: number;
   readonly periodLabel: string;
 
@@ -50,6 +50,7 @@ export class TourPrice {
     formattedPrice: string;
     startDate: Date;
     endDate: Date;
+    formattedStartDate: string;
     nights: number;
     periodLabel: string;
   }) {
@@ -60,6 +61,7 @@ export class TourPrice {
     this.formattedPrice = data.formattedPrice;
     this.startDate = data.startDate;
     this.endDate = data.endDate;
+    this.formattedStartDate = data.formattedStartDate;
     this.nights = data.nights;
     this.periodLabel = data.periodLabel;
   }
@@ -91,8 +93,9 @@ export class TourPrice {
       formattedPrice: formatPrice(raw.amount, raw.currency),
       startDate,
       endDate,
+      formattedStartDate: formatDate(startDate),
       nights,
-      periodLabel: `${formatDate(startDate)} – ${formatDate(endDate)} · ${nights} night${nights !== 1 ? 's' : ''}`,
+      periodLabel: `${formatDate(startDate)} – ${formatDate(endDate)} · ${nights} ніч${nights === 1 ? '' : nights < 5 ? 'і' : 'ей'}`,
     });
   }
 }
