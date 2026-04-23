@@ -1,8 +1,8 @@
 'use client';
 
-import { useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useId, useMemo, useRef, useState } from 'react';
 
-import { Icon, Input, Popover } from '@/components/primitives';
+import { Icon, Input, Popover, Spinner } from '@/components/primitives';
 import { classNames } from '@/components/primitives/classNames';
 import { useClickOutside } from '@/hooks/useClickOutside';
 
@@ -29,6 +29,10 @@ export function Combobox<TOption extends ComboboxOption>({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const listboxId = useId();
   const activeOptionId = useId();
+  const resolveOptionKey = useCallback(
+    (option: TOption) => (getOptionKey ? getOptionKey(option) : option.value),
+    [getOptionKey],
+  );
 
   const resolvedActiveIndex = useMemo(() => {
     if (!options.length) {
@@ -43,8 +47,12 @@ export function Combobox<TOption extends ComboboxOption>({
       return 0;
     }
 
-    return options.findIndex((option) => option.value === selectedOption.value);
-  }, [activeIndex, options, selectedOption]);
+    const selectedKey = resolveOptionKey(selectedOption);
+
+    return options.findIndex(
+      (option) => resolveOptionKey(option) === selectedKey,
+    );
+  }, [activeIndex, options, selectedOption, resolveOptionKey]);
 
   useClickOutside(
     rootRef,
@@ -160,42 +168,51 @@ export function Combobox<TOption extends ComboboxOption>({
 
       {isOpen ? (
         <Popover className={styles.panel}>
-          {isLoading ? (
-            <div className={styles.status}>{loadingText}</div>
-          ) : options.length === 0 ? (
-            <div className={styles.status}>{emptyText}</div>
-          ) : (
-            <div className={styles.list} id={listboxId} role="listbox">
-              {options.map((option, index) => {
-                const optionKey = getOptionKey
-                  ? getOptionKey(option)
-                  : option.value;
-                const isActive = index === resolvedActiveIndex;
-                const isSelected = selectedOption?.value === option.value;
+          {options.length > 0 ? (
+            <div className={styles.listWrapper}>
+              <div className={styles.list} id={listboxId} role="listbox">
+                {options.map((option, index) => {
+                  const optionKey = resolveOptionKey(option);
+                  const isActive = index === resolvedActiveIndex;
+                  const isSelected = selectedOption
+                    ? resolveOptionKey(selectedOption) === optionKey
+                    : false;
 
-                return (
-                  <button
-                    id={`${activeOptionId}-${index}`}
-                    aria-current={isActive || undefined}
-                    aria-selected={isSelected}
-                    key={optionKey}
-                    className={classNames(
-                      styles.option,
-                      isActive && styles.optionActive,
-                      isSelected && styles.optionSelected,
-                    )}
-                    role="option"
-                    type="button"
-                    onMouseEnter={() => setActiveIndex(index)}
-                    onClick={() => handleSelect(option)}
-                  >
-                    {renderOption
-                      ? renderOption(option, { isActive, isSelected })
-                      : option.label}
-                  </button>
-                );
-              })}
+                  return (
+                    <button
+                      id={`${activeOptionId}-${index}`}
+                      aria-current={isActive || undefined}
+                      aria-selected={isSelected}
+                      key={optionKey}
+                      className={classNames(
+                        styles.option,
+                        isActive && styles.optionActive,
+                        isSelected && styles.optionSelected,
+                      )}
+                      role="option"
+                      type="button"
+                      onMouseEnter={() => setActiveIndex(index)}
+                      onClick={() => handleSelect(option)}
+                    >
+                      {renderOption
+                        ? renderOption(option, { isActive, isSelected })
+                        : option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              {isLoading ? (
+                <div className={styles.overlay}>
+                  <Spinner />
+                </div>
+              ) : null}
             </div>
+          ) : isLoading ? (
+            <div className={styles.status}>
+              <Spinner />
+            </div>
+          ) : (
+            <div className={styles.status}>{emptyText}</div>
           )}
         </Popover>
       ) : null}

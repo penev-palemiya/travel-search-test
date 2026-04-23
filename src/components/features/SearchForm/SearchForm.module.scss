@@ -8,10 +8,30 @@
   justify-content: flex-start;
 }
 
-.countryOption {
+.destinationOption {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+}
+
+.typeMarker {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-muted);
+}
+
+.typeIcon {
+  color: var(--color-accent);
+}
+
+.typeLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.optionLabel {
+  color: var(--color-text-default);
 }
 
 .flag {

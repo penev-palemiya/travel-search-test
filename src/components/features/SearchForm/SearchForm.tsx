@@ -5,34 +5,85 @@ import type { FormEvent } from 'react';
 import { useState } from 'react';
 
 import { Combobox } from '@/components/composed';
-import { Button, Field } from '@/components/primitives';
+import { Button, Field, Icon } from '@/components/primitives';
 import { useCountryOptions } from '@/hooks/useCountryOptions';
-import type { CountryOption } from '@/models/geo';
+import { useGeoSearch } from '@/hooks/useGeoSearch';
+import type { DestinationOption, DestinationType } from '@/models/geo';
 
 import styles from './SearchForm.module.scss';
 import type { SearchFormProps } from './SearchForm.types';
 
-export function SearchForm({
-  onSubmit,
-}: SearchFormProps) {
-  const [query, setQuery] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState<CountryOption | null>(
-    null,
-  );
-  const {
-    data: options,
-    isLoading,
-    error,
-  } = useCountryOptions(query);
+const OPTION_TYPE_META: Record<
+  DestinationType,
+  { icon: 'country' | 'city' | 'hotel'; label: string }
+> = {
+  country: {
+    icon: 'country',
+    label: 'Country',
+  },
+  city: {
+    icon: 'city',
+    label: 'City',
+  },
+  hotel: {
+    icon: 'hotel',
+    label: 'Hotel',
+  },
+};
 
-  function handleSelect(option: CountryOption) {
-    setSelectedCountry(option);
+export function SearchForm({ onSubmit }: SearchFormProps) {
+  const [query, setQuery] = useState('');
+  const [selectedDestination, setSelectedDestination] =
+    useState<DestinationOption | null>(null);
+  const {
+    data: countryOptions,
+    isLoading: isCountryLoading,
+    error: countryError,
+  } = useCountryOptions();
+  const normalizedQuery = query.trim();
+  const useGeoResults =
+    normalizedQuery.length > 0 && selectedDestination?.type !== 'country';
+  const {
+    data: geoOptions,
+    isLoading: isGeoLoading,
+    error: geoError,
+  } = useGeoSearch(normalizedQuery, useGeoResults, countryOptions);
+
+  const options = useGeoResults ? geoOptions : countryOptions;
+  const isLoading = useGeoResults ? isGeoLoading : isCountryLoading;
+  const error = useGeoResults ? geoError : countryError;
+
+  function handleSelect(option: DestinationOption) {
+    setSelectedDestination(option);
     setQuery(option.label);
+  }
+
+  function renderDestinationOption(option: DestinationOption) {
+    const typeMeta = OPTION_TYPE_META[option.type];
+
+    return (
+      <span className={styles.destinationOption}>
+        <span className={styles.typeMarker}>
+          <Icon className={styles.typeIcon} name={typeMeta.icon} size={14} />
+        </span>
+        {option.type === 'country' && option.flag ? (
+          <Image
+            alt=""
+            className={styles.flag}
+            height="16"
+            src={option.flag}
+            width="24"
+            unoptimized
+          />
+        ) : null}
+        <span className={styles.optionLabel}>{option.label}</span>
+      </span>
+    );
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    onSubmit(selectedCountry);
+    onSubmit(selectedDestination);
   }
 
   return (
@@ -44,29 +95,20 @@ export function SearchForm({
       >
         <Combobox
           isLoading={isLoading}
-          loadingText="Loading countries..."
+          loadingText={
+            useGeoResults ? 'Searching destinations...' : 'Loading countries...'
+          }
           options={options}
-          placeholder="Select country"
-          selectedOption={selectedCountry}
+          placeholder="Select destination"
+          selectedOption={selectedDestination}
           value={query}
+          getOptionKey={(option) => `${option.type}:${option.value}`}
           onChange={(nextValue) => {
             setQuery(nextValue);
-            setSelectedCountry(null);
+            setSelectedDestination(null);
           }}
           onSelect={handleSelect}
-          renderOption={(option) => (
-            <span className={styles.countryOption}>
-              <Image
-                alt=""
-                className={styles.flag}
-                height="16"
-                src={option.flag}
-                width="24"
-                unoptimized
-              />
-              <span>{option.label}</span>
-            </span>
-          )}
+          renderOption={renderDestinationOption}
         />
       </Field>
 

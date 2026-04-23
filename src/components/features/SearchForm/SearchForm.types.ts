@@ -1,5 +1,5 @@
-import type { CountryOption } from '@/models/geo';
+import type { DestinationOption } from '@/models/geo';
 
 export type SearchFormProps = {
-  onSubmit: (selectedDestination: CountryOption | null) => void;
+  onSubmit: (selectedDestination: DestinationOption | null) => void;
 };

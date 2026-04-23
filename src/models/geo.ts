@@ -4,8 +4,35 @@ export type Country = {
   flag: string;
 };
 
-export type CountryOption = {
+export type DestinationType = 'country' | 'city' | 'hotel';
+
+export type GeoCountry = Country & {
+  type: 'country';
+};
+
+export type GeoCity = {
+  id: number;
+  name: string;
+  countryId: string;
+  type: 'city';
+};
+
+export type GeoHotel = {
+  id: number;
+  name: string;
+  cityId: number;
+  cityName: string;
+  countryId: string;
+  countryName: string;
+  img: string;
+  type: 'hotel';
+};
+
+export type GeoSearchEntity = GeoCountry | GeoCity | GeoHotel;
+
+export type DestinationOption = {
   value: string;
   label: string;
-  flag: string;
+  type: DestinationType;
+  flag?: string;
 };

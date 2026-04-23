@@ -56,7 +56,7 @@ class SearchService {
     try {
       await stopPriceSearch(token);
     } catch {
-      // No-op: stale or already-stopped sessions are safe to ignore during cleanup.
+      // No-op
     }
 
     if (this.activeToken === token) {

@@ -2,15 +2,15 @@
 
 import { SearchForm, SearchResultState } from '@/components/features';
 import { useSearch } from '@/hooks/useSearch';
-import type { CountryOption } from '@/models/geo';
+import type { DestinationOption } from '@/models/geo';
 import { useState } from 'react';
 
 export function HomePage() {
   const { error: searchError, prices, runSearch, status } = useSearch();
   const [selectedDestination, setSelectedDestination] =
-    useState<CountryOption | null>(null);
+    useState<DestinationOption | null>(null);
 
-  function handleSearchSubmit(selectedDestination: CountryOption | null) {
+  function handleSearchSubmit(selectedDestination: DestinationOption | null) {
     if (!selectedDestination) {
       return;
     }

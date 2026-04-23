@@ -1,33 +1,51 @@
-import type { Country, CountryOption } from '@/models/geo';
-import { getCountriesRaw } from '@/services/api/geoApi';
+import type { Country, DestinationOption, GeoSearchEntity } from '@/models/geo';
+import { getCountries, searchGeo } from '@/services/api/geoApi';
 
 export function normalizeCountryOptions(
   countries: Country[],
-): CountryOption[] {
+): DestinationOption[] {
   return countries.map((country) => ({
     value: country.id,
     label: country.name,
+    type: 'country',
     flag: country.flag,
   }));
 }
 
-export async function getCountryOptions(): Promise<CountryOption[]> {
-  const countries = await getCountriesRaw();
+export function normalizeGeoSearchOptions(
+  entities: GeoSearchEntity[],
+): DestinationOption[] {
+  return entities.map((entity) => ({
+    value: String(entity.id),
+    label: entity.name,
+    type: entity.type,
+    flag: entity.type === 'country' ? entity.flag : undefined,
+  }));
+}
+
+export async function getCountryOptions(): Promise<DestinationOption[]> {
+  const countries = await getCountries();
 
   return normalizeCountryOptions(countries);
 }
 
-export function filterCountryOptions(
-  options: CountryOption[],
+export function filterCountriesByQuery(
+  countries: DestinationOption[],
   query: string,
-): CountryOption[] {
-  const normalizedQuery = query.trim().toLowerCase();
+): DestinationOption[] {
+  const normalized = query.trim().toLowerCase();
 
-  if (!normalizedQuery) {
-    return options;
+  if (!normalized) {
+    return [];
   }
 
-  return options.filter((option) =>
-    option.label.toLowerCase().includes(normalizedQuery),
-  );
+  return countries.filter((c) => c.label.toLowerCase().includes(normalized));
+}
+
+export async function searchDestinationOptions(
+  query: string,
+): Promise<DestinationOption[]> {
+  const entities = await searchGeo(query);
+
+  return normalizeGeoSearchOptions(entities);
 }

@@ -1,33 +1,26 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
 
-import type { CountryOption } from '@/models/geo';
-import {
-  filterCountryOptions,
-  getCountryOptions,
-} from '@/services/geoService';
+import type { DestinationOption } from '@/models/geo';
+import { getCountryOptions } from '@/services/geoService';
 
 type UseCountryOptionsResult = {
-  data: CountryOption[];
+  data: DestinationOption[];
   isLoading: boolean;
   error: string | null;
 };
 
-export function useCountryOptions(searchQuery: string): UseCountryOptionsResult {
+export function useCountryOptions(): UseCountryOptionsResult {
   const queryResult = useQuery({
     queryKey: ['country-options'],
     queryFn: getCountryOptions,
+    staleTime: Infinity,
+    gcTime: Infinity,
   });
 
-  const options = useMemo(
-    () => filterCountryOptions(queryResult.data ?? [], searchQuery),
-    [queryResult.data, searchQuery],
-  );
-
   return {
-    data: options,
+    data: queryResult.data ?? [],
     isLoading: queryResult.isLoading,
     error:
       queryResult.error instanceof Error ? queryResult.error.message : null,
