@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 import { Combobox } from '@/components/composed';
 import { Button, Field, Icon } from '@/components/primitives';
+import { useSearchStore } from '@/store/searchStore';
 import { useCountryOptions } from '@/hooks/useCountryOptions';
 import { useGeoSearch } from '@/hooks/useGeoSearch';
 import type { DestinationOption, DestinationType } from '@/models/geo';
@@ -32,6 +33,7 @@ const OPTION_TYPE_META: Record<
 };
 
 export function SearchForm({ onSubmit, initialDestination }: SearchFormProps) {
+  const isSearching = useSearchStore((state) => state.status === 'loading');
   const [query, setQuery] = useState(initialDestination?.label ?? '');
   const [selectedDestination, setSelectedDestination] =
     useState<DestinationOption | null>(initialDestination ?? null);
@@ -110,7 +112,7 @@ export function SearchForm({ onSubmit, initialDestination }: SearchFormProps) {
       </Field>
 
       <div className={styles.actions}>
-        <Button type="submit">Знайти</Button>
+        <Button disabled={isSearching} type="submit">Знайти</Button>
       </div>
     </form>
   );

@@ -1,15 +1,15 @@
 import { Card, Spinner } from '@/components/primitives';
-import { TourCard } from '@/components/features/TourCard';
+import { useFilteredPrices, useSearchStore } from '@/store/searchStore';
 
+import { TourCard } from '../TourCard';
 import styles from './SearchResultState.module.scss';
-import type { SearchResultStateProps } from './SearchResultState.types';
 
-export function SearchResultState({
-  destination,
-  status,
-  prices,
-  error,
-}: SearchResultStateProps) {
+export function SearchResultState() {
+  const status = useSearchStore((state) => state.status);
+  const error = useSearchStore((state) => state.error);
+  const destination = useSearchStore((state) => state.destination);
+  const prices = useFilteredPrices();
+
   if (status === 'idle') {
     return null;
   }
@@ -23,9 +23,7 @@ export function SearchResultState({
             <strong>Шукаємо ціни...</strong>
           </div>
           {destination ? <p>Напрямок: {destination.label}</p> : null}
-          <p className={styles.meta}>
-            Очікуємо результати пошуку.
-          </p>
+          <p className={styles.meta}>Очікуємо результати пошуку.</p>
         </Card>
       </div>
     );
