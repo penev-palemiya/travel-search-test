@@ -1,0 +1,101 @@
+@use 'sass:math';
+
+@function scale($base, $ratio, $steps) {
+  $result: $base;
+
+  @for $i from 1 through $steps {
+    $result: $result * $ratio;
+  }
+
+  @return $result;
+}
+$type-step: 1.25;
+$base: 1rem;
+$mm: scale($base, math.div(1, $type-step), 2);
+$m: scale($base, math.div(1, $type-step), 1);
+$h6: scale($base, $type-step, 1);
+$h5: scale($base, $type-step, 2);
+$h4: scale($base, $type-step, 3);
+$h3: scale($base, $type-step, 4);
+$h2: scale($base, $type-step, 5);
+$h1: scale($base, $type-step, 6);
+
+:root {
+  --type-step: #{$type-step};
+  --p: #{$base};
+  --m: #{$m};
+  --mm: #{$mm};
+  --h6: #{$h6};
+  --h5: #{$h5};
+  --h4: #{$h4};
+  --h3: #{$h3};
+  --h2: #{$h2};
+  --h1: #{$h1};
+  --body-font-size: #{$base};
+  --body-line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  line-height: var(--body-line-height);
+  font-weight: normal;
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+h1,
+.-h1 {
+  font-size: var(--h1);
+}
+h2,
+.-h2 {
+  font-size: var(--h2);
+}
+h3,
+.-h3 {
+  font-size: var(--h3);
+}
+h4,
+.-h4 {
+  font-size: var(--h4);
+}
+h5,
+.-h5 {
+  font-size: var(--h5);
+}
+h6,
+.-h6 {
+  font-size: var(--h6);
+}
+.-lrg {
+  font-size: var(--h6);
+}
+
+.-p {
+  font-size: var(--p);
+}
+.-m {
+  font-size: var(--m);
+}
+
+.-mm {
+  font-size: var(--mm);
+}
+.-up {
+  text-transform: uppercase;
+  line-height: 1;
+}
+.-noup {
+  text-transform: initial;
+}

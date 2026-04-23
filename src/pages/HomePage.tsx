@@ -1,3 +1,10 @@
+import { Icon } from '@/components/primitives/Icon';
+
 export function HomePage() {
-  return <h1>Search page placeholder</h1>;
+  return (
+    <div>
+      <Icon name="icon-arrow" />
+      <h1>Search page placeholder</h1>
+    </div>
+  );
 }
