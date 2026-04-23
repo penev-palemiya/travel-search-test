@@ -1,9 +1,15 @@
 export { Button } from './Button';
 export { Card } from './Card';
+export { Field } from './Field';
 export { Icon } from './Icon';
+export { Input } from './Input';
+export { Popover } from './Popover';
 export { Spinner } from './Spinner';
 export { SvgSprite } from './SvgSprite';
 export type { ButtonProps, ButtonVariant } from './Button/Button.types';
 export type { CardProps } from './Card/Card.types';
+export type { FieldProps } from './Field/Field.types';
 export type { IconName, IconProps } from './Icon/Icon.types';
+export type { InputProps } from './Input/Input.types';
+export type { PopoverProps } from './Popover/Popover.types';
 export type { SpinnerProps } from './Spinner/Spinner.types';
