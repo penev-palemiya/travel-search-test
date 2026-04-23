@@ -33,6 +33,15 @@ $h1: scale($base, $type-step, 6);
   --h1: #{$h1};
   --body-font-size: #{$base};
   --body-line-height: 1.5;
+  --font-body:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
 }
 
 h1,
@@ -41,10 +50,39 @@ h3,
 h4,
 h5,
 h6,
-p {
+p,
+small,
+label {
   line-height: var(--body-line-height);
-  font-weight: normal;
   margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+}
+
+p {
+  color: var(--color-text-muted);
+  font-size: var(--p);
+}
+
+small,
+label {
+  font-size: var(--m);
+}
+
+label {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+small {
+  color: var(--color-text-muted);
 }
 
 ul,

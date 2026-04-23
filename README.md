@@ -1,6 +1,6 @@
 # Hotels & Countries
 
-Frontend test assignment built with React, TypeScript, and Vite.
+Frontend test assignment built with Next.js, React, TypeScript, and SCSS.
 
 ## Install
 
