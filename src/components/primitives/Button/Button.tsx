@@ -1,15 +1,8 @@
 'use client';
 
-import type { ComponentPropsWithoutRef } from 'react';
-
 import { classNames } from '../classNames';
 import styles from './Button.module.scss';
-
-export type ButtonVariant = 'default' | 'secondary' | 'ghost';
-
-export type ButtonProps = {
-  variant?: ButtonVariant;
-} & ComponentPropsWithoutRef<'button'>;
+import type { ButtonProps } from './Button.types';
 
 export function Button({
   className,
