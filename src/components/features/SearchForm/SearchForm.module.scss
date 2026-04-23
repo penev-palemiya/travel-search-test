@@ -1,0 +1,23 @@
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.countryOption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.flag {
+  width: 1.5rem;
+  height: 1rem;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
