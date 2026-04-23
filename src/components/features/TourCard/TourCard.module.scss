@@ -8,18 +8,6 @@
   border: 1px solid var(--color-border);
 }
 
-.imageWrapper {
-  position: relative;
-  height: 0;
-  padding-bottom: 50%;
-  overflow: hidden;
-  background: var(--color-surface-muted);
-}
-
-.image {
-  object-fit: cover;
-}
-
 .imagePlaceholder {
   height: 0;
   padding-bottom: 50%;

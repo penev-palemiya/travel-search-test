@@ -31,10 +31,10 @@ const OPTION_TYPE_META: Record<
   },
 };
 
-export function SearchForm({ onSubmit }: SearchFormProps) {
-  const [query, setQuery] = useState('');
+export function SearchForm({ onSubmit, initialDestination }: SearchFormProps) {
+  const [query, setQuery] = useState(initialDestination?.label ?? '');
   const [selectedDestination, setSelectedDestination] =
-    useState<DestinationOption | null>(null);
+    useState<DestinationOption | null>(initialDestination ?? null);
   const {
     data: countryOptions,
     isLoading: isCountryLoading,

@@ -1,0 +1,1 @@
+export { HotelImage } from './HotelImage';

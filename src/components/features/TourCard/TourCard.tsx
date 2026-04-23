@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
 import type { TourPrice } from '@/models/tour';
+import { HotelImage } from '@/components/features/HotelImage';
 
 import styles from './TourCard.module.scss';
 
@@ -10,27 +10,25 @@ type TourCardProps = {
 };
 
 export function TourCard({ tour }: TourCardProps) {
+  const href =
+    tour.hotel
+      ? `/tour?priceId=${tour.id}&hotelId=${tour.hotel.id}`
+      : '#';
+
   return (
     <article className={styles.card}>
       {tour.hotel?.img ? (
-        <div className={styles.imageWrapper}>
-          <Image
-            alt={tour.hotel.name}
-            className={styles.image}
-            fill
-            sizes="(max-width: 600px) 100vw, 325px"
-            src={tour.hotel.img}
-            unoptimized
-          />
-        </div>
+        <HotelImage
+          alt={tour.hotel.name}
+          sizes="(max-width: 600px) 100vw, 325px"
+          src={tour.hotel.img}
+        />
       ) : (
         <div className={styles.imagePlaceholder} />
       )}
 
       <div className={styles.body}>
-        <h3 className={styles.hotelName}>
-          {tour.hotel?.name ?? '—'}
-        </h3>
+        <h3 className={styles.hotelName}>{tour.hotel?.name ?? '—'}</h3>
 
         <p className={styles.location}>
           {tour.hotel ? `${tour.hotel.country}, ${tour.hotel.city}` : '—'}
@@ -49,7 +47,7 @@ export function TourCard({ tour }: TourCardProps) {
 
         <p className={styles.price}>{tour.formattedPrice}</p>
 
-        <Link className={styles.link} href={`/tour?priceId=${tour.id}`}>
+        <Link className={styles.link} href={href}>
           Відкрити ціну
         </Link>
       </div>

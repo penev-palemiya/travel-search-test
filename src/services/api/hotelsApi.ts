@@ -1,4 +1,4 @@
-import { getHotels as getHotelsRequest } from './api.js';
+import { getHotel as getHotelRequest, getHotels as getHotelsRequest } from './api.js';
 
 import type { RawHotelLike } from '@/models/tour';
 
@@ -24,6 +24,21 @@ function isRawHotel(value: unknown): value is RawHotel {
     typeof value.cityName === 'string' &&
     typeof value.countryId === 'string' &&
     typeof value.countryName === 'string'
+  );
+}
+
+export type HotelServices = Record<string, 'yes' | 'none'>;
+
+export type RawHotelFull = RawHotel & {
+  description: string;
+  services: HotelServices;
+};
+
+function isRawHotelFull(value: unknown): value is RawHotelFull {
+  return (
+    isRawHotel(value) &&
+    typeof (value as Record<string, unknown>).description === 'string' &&
+    isRecord((value as Record<string, unknown>).services)
   );
 }
 
@@ -64,4 +79,40 @@ export async function fetchHotelsByCountry(
   }
 
   return data;
+}
+
+export async function fetchHotelById(hotelId: number): Promise<RawHotelFull> {
+  let response: Response;
+
+  try {
+    response = await getHotelRequest(hotelId);
+  } catch (error) {
+    if (error instanceof Response) {
+      let message = 'Hotel not found.';
+      try {
+        const payload = await error.json();
+        if (isRecord(payload) && typeof payload.message === 'string') {
+          message = payload.message;
+        }
+      } catch {
+        // ignore
+      }
+      throw new HotelsApiError(message);
+    }
+    throw new HotelsApiError('Failed to fetch hotel.');
+  }
+
+  let payload: unknown;
+
+  try {
+    payload = await response.json();
+  } catch {
+    throw new HotelsApiError('Hotels API returned invalid JSON.');
+  }
+
+  if (!isRawHotelFull(payload)) {
+    throw new HotelsApiError('Hotels API returned invalid hotel data.');
+  }
+
+  return payload;
 }
